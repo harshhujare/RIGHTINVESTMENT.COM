@@ -1,6 +1,7 @@
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { HeroServiceSlider } from '@/components/sections/HeroServiceSlider';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesOverview } from '@/components/sections/ServicesOverview';
 import { AdvisoryProcess } from '@/components/sections/AdvisoryProcess';
@@ -18,6 +19,7 @@ export default async function HomePage({
 
   return (
     <>
+      <HeroServiceSlider />
       <HeroSection />
       <ServicesOverview />
       <AdvisoryProcess />

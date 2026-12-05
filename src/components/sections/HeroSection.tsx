@@ -10,7 +10,6 @@ import type { AppLocale } from '@/i18n/routing';
 import { ADVISER_CONFIG } from '@/lib/compliance';
 import { HeroMotion } from '@/components/motion/HeroMotion';
 import { TypingText } from '@/components/motion/TypingText';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 
@@ -19,19 +18,23 @@ export async function HeroSection() {
   const t = await getTranslations('home.hero');
   const focusItems = t.raw('spotlight.focusItems') as string[];
   const typingPhrases = t.raw('typingPhrases') as string[];
+  const highlights = t.raw('highlights') as Array<{
+    value: string;
+    label: string;
+  }>;
 
   return (
     <section className="border-b border-[var(--color-border)] bg-[var(--color-card)]">
-      <HeroMotion className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-10 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12 lg:gap-12 lg:py-12">
+      <HeroMotion className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-16">
         <div className="bilingual-flow lg:col-span-7">
-          <h1
+          <h2
             data-hero-item
-            className="heading-balance max-w-[22ch] text-3xl font-bold text-[var(--color-secondary)] sm:text-4xl lg:text-[44px]"
+            className="heading-balance max-w-[22ch] text-3xl font-bold text-[var(--color-secondary)] sm:text-4xl lg:text-[42px]"
           >
             {t('headline')}
-          </h1>
+          </h2>
 
-          <div data-hero-item className="mt-3">
+          <div data-hero-item className="mt-4">
             <TypingText
               prefix={t('typingPrefix')}
               phrases={typingPhrases}
@@ -41,7 +44,7 @@ export async function HeroSection() {
 
           <p
             data-hero-item
-            className="mt-3 max-w-[62ch] text-base text-[var(--color-muted-foreground)] sm:text-lg"
+            className="mt-4 max-w-[60ch] text-base text-[var(--color-muted-foreground)] sm:text-lg"
           >
             {t('subheadline')}
           </p>
@@ -65,7 +68,7 @@ export async function HeroSection() {
 
           <div
             data-hero-item
-            className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--color-muted-foreground)]"
+            className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--color-muted-foreground)]"
           >
             <span>{t('directLine')}</span>
             <a
@@ -76,34 +79,50 @@ export async function HeroSection() {
               <span>{ADVISER_CONFIG.phoneDisplay}</span>
             </a>
           </div>
+
+          {/* Visual Trust Strip */}
+          <div
+            data-hero-item
+            className="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--color-border)] pt-6 sm:grid-cols-3"
+          >
+            {highlights.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3"
+              >
+                <p className="numeric-tabular text-lg font-bold text-[var(--color-primary)] sm:text-xl">
+                  {stat.value}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-[var(--color-muted-foreground)]">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div data-hero-item className="lg:col-span-5">
           <Card className="overflow-hidden border-[var(--color-border)] bg-[var(--color-background)] p-4 sm:p-5 shadow-[var(--shadow-md)] transition-shadow duration-200 hover:shadow-[var(--shadow-lg)]">
-            <div className="relative mx-auto aspect-[4/4.3] w-full max-w-[380px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] lg:max-w-none">
+            <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[380px] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] lg:max-w-none">
               <Image
                 src="/images/sachin-jagtap.webp"
                 alt={t('spotlight.portraitAlt')}
                 fill
-                priority
                 sizes="(max-width: 1024px) 380px, 460px"
                 className="object-cover object-[50%_15%]"
               />
             </div>
 
-            <div className="bilingual-flow mt-4 flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold-text)]">
-                  {t('spotlight.eyebrow')}
-                </p>
-                <h2 className="mt-0.5 text-xl font-bold text-[var(--color-secondary)]">
-                  {t('spotlight.name')}
-                </h2>
-                <p className="mt-0.5 text-sm text-[var(--color-muted-foreground)]">
-                  {t('spotlight.role')}
-                </p>
-              </div>
-              <Badge variant="growth">{t('spotlight.bilingualPill')}</Badge>
+            <div className="bilingual-flow mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gold-text)]">
+                {t('spotlight.eyebrow')}
+              </p>
+              <h3 className="mt-0.5 text-xl font-bold text-[var(--color-secondary)]">
+                {t('spotlight.name')}
+              </h3>
+              <p className="mt-0.5 text-sm text-[var(--color-muted-foreground)]">
+                {t('spotlight.role')}
+              </p>
             </div>
 
             <div className="mt-4 border-t border-[var(--color-border)] pt-4">

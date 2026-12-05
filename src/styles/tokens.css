@@ -59,5 +59,5 @@
 
   /* Font Stacks */
   --font-sans-en: var(--font-latin), 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-sans-mr: var(--font-devanagari), var(--font-latin), 'IBM Plex Sans Devanagari', 'Noto Sans Devanagari', sans-serif;
+  --font-sans-mr: var(--font-devanagari), var(--font-latin), 'Noto Sans Devanagari', system-ui, sans-serif;
 }

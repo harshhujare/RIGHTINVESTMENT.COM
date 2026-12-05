@@ -5,6 +5,10 @@ export const SERVICE_TOPICS = [
   'financial-planning',
   'insurance',
   'tax-portfolio',
+  'pms',
+  'aif',
+  'listed-equity',
+  'unlisted-equity',
   'general',
 ] as const;
 
@@ -34,7 +38,7 @@ export const ADVISER_CONFIG = {
   officeHoursEn: 'Mon – Sat · 10:00 AM – 7:00 PM IST',
   officeHoursMr: 'सोमवार – शनिवार · स. १०:०० ते सायं. ७:००',
   // Editable Indian Regulatory Registration Placeholders
-  amfiArnPlaceholder: 'ARN-XXXXXX (To be updated)',
+  amfiArnPlaceholder: 'ARN-142067',
   euinPlaceholder: 'E-XXXXXX (To be updated)',
   irdaiLicensePlaceholder: 'IRDAI / PoSP ID (To be updated)',
   sebiRiaPlaceholder: '', // Populate only if holding an active SEBI RIA registration
@@ -51,6 +55,10 @@ export function getWhatsAppHref(locale: AppLocale, topic?: ServiceTopic): string
     'financial-planning': 'Financial Planning',
     insurance: 'Insurance Planning',
     'tax-portfolio': 'Tax Saving & Portfolio Review',
+    pms: 'Portfolio Management Services (PMS)',
+    aif: 'Alternative Investment Funds (AIF)',
+    'listed-equity': 'Listed Equity',
+    'unlisted-equity': 'Unlisted Equity (Pre-IPO)',
     general: 'a financial consultation',
   };
 
@@ -59,6 +67,10 @@ export function getWhatsAppHref(locale: AppLocale, topic?: ServiceTopic): string
     'financial-planning': 'आर्थिक नियोजन',
     insurance: 'विमा संरक्षण',
     'tax-portfolio': 'कर बचत आणि पोर्टफोलिओ पुनरावलोकन',
+    pms: 'पोर्टफोलिओ मॅनेजमेंट सर्व्हिसेस (PMS)',
+    aif: 'अल्टरनेटिव्ह इन्व्हेस्टमेंट फंड्स (AIF)',
+    'listed-equity': 'लिस्टेड इक्विटी',
+    'unlisted-equity': 'अनलिस्टेड इक्विटी (प्री-आयपीओ)',
     general: 'आर्थिक सल्लामसलत',
   };
 

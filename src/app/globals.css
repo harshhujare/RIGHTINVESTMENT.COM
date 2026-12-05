@@ -23,21 +23,6 @@
     line-height: 1.6;
   }
 
-  html[lang="mr"] body {
-    font-family: var(--font-sans-mr);
-    font-feature-settings: "locl" 1;
-    line-height: 1.75;
-    letter-spacing: 0;
-  }
-
-  html[lang="mr"] h1,
-  html[lang="mr"] h2,
-  html[lang="mr"] h3,
-  html[lang="mr"] h4 {
-    line-height: 1.32;
-    letter-spacing: 0;
-  }
-
   a,
   button,
   [role="button"],
@@ -51,6 +36,70 @@
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
+}
+
+/*
+ * Unlayered Marathi (Devanagari) typography rules.
+ * Placed outside @layer base so Devanagari line-height and zero letter-spacing
+ * reliably override Tailwind v4 @layer utilities (text-3xl, text-4xl, leading-tight,
+ * tracking-wider, etc.) and prevent upper/lower matra collisions or broken shirorekha.
+ */
+html[lang="mr"] {
+  font-family: var(--font-sans-mr);
+  font-feature-settings: "locl" 1;
+}
+
+html[lang="mr"] body {
+  font-family: var(--font-sans-mr);
+  line-height: 1.82;
+  letter-spacing: 0;
+}
+
+html[lang="mr"] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang="mr"] h1,
+html[lang="mr"] .text-4xl,
+html[lang="mr"] .text-3xl {
+  line-height: 1.48;
+}
+
+html[lang="mr"] h2,
+html[lang="mr"] .text-2xl {
+  line-height: 1.5;
+}
+
+html[lang="mr"] h3,
+html[lang="mr"] h4,
+html[lang="mr"] .text-xl,
+html[lang="mr"] .text-lg {
+  line-height: 1.56;
+}
+
+html[lang="mr"] p,
+html[lang="mr"] li,
+html[lang="mr"] blockquote,
+html[lang="mr"] dd,
+html[lang="mr"] label,
+html[lang="mr"] .text-base,
+html[lang="mr"] .text-sm {
+  line-height: 1.78;
+}
+
+html[lang="mr"] .text-xs {
+  line-height: 1.68;
+}
+
+html[lang="mr"] .leading-none,
+html[lang="mr"] .leading-tight,
+html[lang="mr"] .leading-snug {
+  line-height: 1.58;
+}
+
+html[lang="mr"] button,
+html[lang="mr"] a {
+  line-height: 1.55;
 }
 
 .numeric-tabular {

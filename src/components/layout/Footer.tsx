@@ -104,12 +104,12 @@ export async function Footer() {
             <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-gold-on-brand)]">
               {t('servicesTitle')}
             </h2>
-            <ul className="mt-4 flex flex-col gap-1.5 text-sm">
+            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-1">
               {serviceCards.map((service) => (
                 <li key={service.anchor}>
                   <Link
                     href={`/services#${service.anchor}`}
-                    className="inline-flex min-h-[36px] items-center text-[var(--color-on-brand-muted)] transition-colors hover:text-white"
+                    className="inline-flex min-h-[34px] items-center text-[var(--color-on-brand-muted)] transition-colors hover:text-white"
                   >
                     {service.title}
                   </Link>

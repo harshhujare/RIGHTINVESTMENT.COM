@@ -97,7 +97,7 @@ export function TypingText({
   return (
     <div
       className={cn(
-        'bilingual-flow inline-flex min-h-[2.1rem] flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm font-medium text-[var(--color-muted-foreground)] sm:text-base',
+        'bilingual-flow inline-flex min-h-[2.6rem] flex-wrap items-baseline gap-x-2 gap-y-1 py-0.5 text-sm font-medium text-[var(--color-muted-foreground)] sm:text-base',
         className,
       )}
       onMouseEnter={() => setPaused(true)}

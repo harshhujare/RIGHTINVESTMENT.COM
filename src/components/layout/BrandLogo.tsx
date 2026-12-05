@@ -40,7 +40,7 @@ export function BrandLogo({
           className="h-full w-full object-contain"
         />
       </span>
-      <span className="flex min-w-0 flex-col leading-tight">
+      <span className="flex min-w-0 flex-col gap-0.5 leading-snug">
         <span
           className={cn(
             'text-[17px] font-bold tracking-tight sm:text-lg',

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from 'next/font/google';
+import { IBM_Plex_Sans, Noto_Sans_Devanagari } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -16,7 +16,7 @@ const ibmPlexSans = IBM_Plex_Sans({
   display: 'swap',
 });
 
-const ibmPlexSansDevanagari = IBM_Plex_Sans_Devanagari({
+const notoSansDevanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari', 'latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-devanagari',
@@ -80,7 +80,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${ibmPlexSans.variable} ${ibmPlexSansDevanagari.variable}`}
+      className={`${ibmPlexSans.variable} ${notoSansDevanagari.variable}`}
     >
       <body className="flex min-h-dvh flex-col antialiased">
         <a href="#main-content" className="skip-link">

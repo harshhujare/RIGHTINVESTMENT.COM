@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import {
   ArrowRight,
+  Briefcase,
+  Buildings,
   Calculator,
+  ChartLineUp,
   Check,
   Compass,
+  RocketLaunch,
   ShieldCheck,
   TrendUp,
 } from '@phosphor-icons/react/dist/ssr';
@@ -11,6 +16,8 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { getServiceVisual } from '@/lib/services-meta';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConsultationBanner } from '@/components/sections/ConsultationBanner';
@@ -45,12 +52,14 @@ export default async function ServicesPage({
   setRequestLocale(activeLocale);
 
   const t = await getTranslations('servicesPage');
+  const homeServices = await getTranslations('home.services');
   const common = await getTranslations('common');
 
   const pillars = t.raw('pillars') as Array<{
     slug: string;
     anchor: string;
     title: string;
+    imageAlt: string;
     tagline: string;
     whoFor: string;
     included: string[];
@@ -77,6 +86,26 @@ export default async function ServicesPage({
       Icon: Calculator,
       bg: 'bg-[var(--color-primary-soft)]',
       fg: 'text-[var(--color-primary)]',
+    },
+    pms: {
+      Icon: Briefcase,
+      bg: 'bg-[var(--color-gold-soft)]',
+      fg: 'text-[var(--color-gold-text)]',
+    },
+    aif: {
+      Icon: Buildings,
+      bg: 'bg-[var(--color-gold-soft)]',
+      fg: 'text-[var(--color-gold-text)]',
+    },
+    'listed-equity': {
+      Icon: ChartLineUp,
+      bg: 'bg-[var(--color-primary-soft)]',
+      fg: 'text-[var(--color-primary)]',
+    },
+    'unlisted-equity': {
+      Icon: RocketLaunch,
+      bg: 'bg-[var(--color-gold-soft)]',
+      fg: 'text-[var(--color-gold-text)]',
     },
   } as const;
 
@@ -106,28 +135,33 @@ export default async function ServicesPage({
             <a
               key={pillar.anchor}
               href={`#${pillar.anchor}`}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-1.5 text-sm font-medium text-[var(--color-foreground)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              className="inline-flex min-h-[38px] items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-foreground)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] sm:text-sm"
             >
               {pillar.title}
             </a>
           ))}
           <Link
             href="/calculators"
-            className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--color-growth-text)]/30 bg-[var(--color-growth-soft)] px-3.5 py-1.5 text-sm font-semibold text-[var(--color-growth-pill-text)] transition-colors hover:bg-[#DCF1D9]"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-[var(--color-growth-text)]/30 bg-[var(--color-growth-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--color-growth-pill-text)] transition-colors hover:bg-[#DCF1D9] sm:text-sm"
           >
             {t('jumpCalculator')}
           </Link>
         </div>
       </nav>
 
-      {/* Alternating Detailed Service Sections */}
+      {/* Alternating Detailed Visual Service Sections */}
       <div>
         {pillars.map((pillar, index) => {
-          const visual =
+          const iconVisual =
             iconMap[pillar.slug as keyof typeof iconMap] ??
             iconMap['mutual-funds'];
-          const Icon = visual.Icon;
+          const mediaVisual = getServiceVisual(pillar.slug);
+          const Icon = iconVisual.Icon;
           const isAlt = index % 2 === 1;
+          const categoryLabel =
+            mediaVisual.category === 'wealth'
+              ? homeServices('categoryWealth')
+              : homeServices('categoryCore');
 
           return (
             <section
@@ -137,14 +171,34 @@ export default async function ServicesPage({
                 isAlt ? 'bg-[var(--color-background)]' : 'bg-[var(--color-card)]'
               }`}
             >
-              <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12">
+              <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12">
                 <div className="bilingual-flow lg:col-span-5">
-                  <span
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${visual.bg} ${visual.fg}`}
-                  >
-                    <Icon size={24} weight="regular" aria-hidden="true" />
-                  </span>
-                  <h2 className="mt-4 text-2xl font-bold text-[var(--color-secondary)] sm:text-3xl">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-secondary)] shadow-[var(--shadow-md)]">
+                    <Image
+                      src={mediaVisual.image}
+                      alt={pillar.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 480px"
+                      className="object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/45 via-transparent to-transparent"
+                    />
+                    <span
+                      className={`absolute right-3.5 bottom-3.5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/60 shadow-sm backdrop-blur-md ${iconVisual.bg} ${iconVisual.fg}`}
+                    >
+                      <Icon size={22} weight="regular" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <Badge variant={mediaVisual.badgeVariant}>
+                      {categoryLabel}
+                    </Badge>
+                  </div>
+
+                  <h2 className="mt-3 text-2xl font-bold text-[var(--color-secondary)] sm:text-3xl">
                     {pillar.title}
                   </h2>
                   <p className="mt-2.5 text-base text-[var(--color-muted-foreground)]">

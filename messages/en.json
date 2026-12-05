@@ -30,9 +30,9 @@
   },
   "metadata": {
     "homeTitle": "Right Investment | Personal Finance & Wealth Guidance by Sachin Jagtap",
-    "homeDescription": "Goal-based Mutual Funds & SIP, Financial Planning, Insurance, and Tax Saving guidance by Sachin Jagtap in English and Marathi.",
-    "servicesTitle": "Advisory Services | Right Investment",
-    "servicesDescription": "Explore Mutual Funds & SIP, Financial Planning, Insurance protection, and Tax Saving & Portfolio Review with Right Investment.",
+    "homeDescription": "Goal-based Mutual Funds & SIP, Financial Planning, Insurance, Tax Review, PMS, AIF, Listed & Unlisted Equity guidance by Sachin Jagtap.",
+    "servicesTitle": "Advisory & Wealth Services | Right Investment",
+    "servicesDescription": "Explore Mutual Funds & SIP, Financial Planning, Insurance, Tax & Portfolio Review, PMS, AIF, Listed Equity, and Unlisted Equity with Right Investment.",
     "calculatorsTitle": "Financial & Life Goal Calculators | Right Investment",
     "calculatorsDescription": "Plan retirement, child education, child marriage, SIP growth, SIP need, SIP delay cost, SWP, EMI, and portfolio returns interactively.",
     "aboutTitle": "About Sachin Jagtap | Right Investment",
@@ -45,82 +45,166 @@
     "privacyDescription": "How Right Investment collects, protects, and uses consultation inquiry details."
   },
   "home": {
+    "slider": {
+      "eyebrow": "Right Investment · Complete Wealth Suite",
+      "prevLabel": "Previous service slide",
+      "nextLabel": "Next service slide",
+      "exploreCta": "Explore Service",
+      "bookCta": "Book Free Consultation",
+      "allServicesHint": "All 8 Services",
+      "categories": {
+        "core": "Core Advisory",
+        "wealth": "HNI & Equity"
+      }
+    },
     "hero": {
-      "badge": "English & Marathi Personal Finance Guidance",
       "headline": "Structured Wealth Guidance for Every Stage of Your Family's Goals",
       "typingPrefix": "Clarity across:",
       "typingPhrases": [
         "Mutual Funds & Step-Up SIPs",
         "Goal-Based Financial Planning",
         "Pure Term Life & Health Insurance",
-        "Tax Saving & Portfolio Review"
+        "Tax Saving & Portfolio Review",
+        "Portfolio Management Services (PMS)",
+        "Alternative Investment Funds (AIF)",
+        "Listed & Unlisted Equity"
       ],
-      "subheadline": "Work directly with Sachin Jagtap at Right Investment to align your Mutual Fund SIPs, life and health protection, tax efficiency, and long-term financial roadmap—without product push or jargon.",
+      "subheadline": "Work directly with Sachin Jagtap at Right Investment to align your SIPs, protection, tax efficiency, PMS, AIF, and direct equity roadmap—without jargon or product push.",
       "primaryCta": "Book Free 30-Min Consultation",
-      "secondaryCta": "Explore Core Services",
+      "secondaryCta": "Explore All 8 Services",
       "directLine": "Prefer a quick call? Reach Sachin directly on",
+      "highlights": [
+        {
+          "value": "8",
+          "label": "Wealth & Advisory Services"
+        },
+        {
+          "value": "1-on-1",
+          "label": "Direct Guidance With Sachin"
+        },
+        {
+          "value": "360°",
+          "label": "Goal-Based Wealth Planning"
+        }
+      ],
       "spotlight": {
         "eyebrow": "Adviser Spotlight",
         "name": "Sachin Jagtap",
         "role": "Founder & Financial Adviser · Right Investment",
         "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment",
-        "focusHeading": "Four Pillars Under One Roof",
+        "focusHeading": "Complete Wealth Suite Under One Roof",
         "focusItems": [
-          "Goal-linked Mutual Funds & Step-Up SIPs",
-          "Comprehensive Family Financial Roadmaps",
-          "Pure Term Life & Health Protection Review",
-          "ELSS Tax Efficiency & Portfolio Rebalancing"
-        ],
-        "bilingualPill": "Available in English & मराठी"
+          "Goal-linked Mutual Funds, Step-Up SIPs & Financial Roadmaps",
+          "Pure Term Life & Family Health Protection Review",
+          "Tax Saving (ELSS) & Portfolio Consolidation Audit",
+          "PMS, AIF, Listed & Unlisted Equity Solutions"
+        ]
       }
     },
     "services": {
-      "eyebrow": "Core Advisory Pillars",
-      "heading": "Four Pillars Designed Around Real Indian Household Goals",
-      "subtitle": "Every family financial decision—from monthly SIPs to family protection—works best when planned together rather than in silos.",
+      "eyebrow": "Complete Wealth Suite",
+      "heading": "Eight Solutions Built Around Your Wealth & Family Goals",
+      "subtitle": "From foundational family protection and monthly SIPs to PMS, AIF, and direct equity—planned under one disciplined roof.",
+      "filterAll": "All Services (8)",
+      "filterCore": "Core Advisory (4)",
+      "filterWealth": "PMS, AIF & Equity (4)",
+      "categoryCore": "Core Advisory",
+      "categoryWealth": "HNI & Equity",
       "cards": [
         {
           "slug": "mutual-funds",
           "anchor": "mutual-funds",
+          "shortTitle": "Mutual Funds & SIP",
           "title": "Mutual Funds & SIP",
-          "summary": "Build long-term wealth steadily through disciplined equity, hybrid, and debt fund allocation tailored to your time horizon.",
+          "imageAlt": "Indian couple planning long-term Mutual Fund SIP goals at home",
+          "summary": "Disciplined equity, hybrid, and debt SIPs tailored to your family's timeline and risk comfort.",
           "points": [
             "Goal-linked monthly SIP & Step-Up planning",
-            "Balanced large, flexi-cap, hybrid, and debt mix",
-            "Avoid overlap and impulsive market-timing exits"
+            "Balanced large, flexi-cap, hybrid & debt mix"
           ]
         },
         {
           "slug": "financial-planning",
           "anchor": "financial-planning",
+          "shortTitle": "Financial Planning",
           "title": "Financial Planning",
-          "summary": "Turn life milestones into concrete rupee targets covering emergency reserves, children's education, home goals, and retirement.",
+          "imageAlt": "Modern Indian family looking ahead toward future milestones",
+          "summary": "Convert education, home, emergency, and retirement milestones into a clear rupee blueprint.",
           "points": [
-            "Cash-flow & emergency fund sizing (6–12 months)",
-            "Inflation-adjusted education & retirement roadmaps",
-            "Annual review as income and family needs evolve"
+            "6–12 month emergency reserve & cash-flow mapping",
+            "Inflation-adjusted education & retirement targets"
           ]
         },
         {
           "slug": "insurance",
           "anchor": "insurance",
+          "shortTitle": "Insurance",
           "title": "Insurance",
-          "summary": "Protect your family's lifestyle and savings with adequate pure Term Life and Health Insurance before chasing returns.",
+          "imageAlt": "Multi-generational Indian family enjoying peaceful protection and care",
+          "summary": "Safeguard your household's savings with adequate pure Term Life and Health protection first.",
           "points": [
-            "Human Life Value (HLV) term cover gap calculation",
-            "Family floater & super top-up health policy review",
-            "Honest review of existing traditional policies"
+            "HLV-based pure Term Life gap sizing",
+            "Family floater & super top-up health review"
           ]
         },
         {
           "slug": "tax-portfolio",
           "anchor": "tax-portfolio",
+          "shortTitle": "Tax & Portfolio",
           "title": "Tax Saving & Portfolio Review",
-          "summary": "Bring scattered policies, FDs, and funds into one clear review while optimizing eligible deductions and tax drag.",
+          "imageAlt": "Structured executive advisory desk for tax and portfolio clarity",
+          "summary": "Consolidate scattered policies and funds while optimizing deductions and capital-gains drag.",
           "points": [
-            "ELSS & Section 80C / 80D planning in context",
-            "Existing mutual fund overlap & underperformer audit",
-            "Capital-gains-aware gradual rebalancing plan"
+            "Regime-aware ELSS, 80C & 80D planning",
+            "Scheme overlap & underperformer cleanup"
+          ]
+        },
+        {
+          "slug": "pms",
+          "anchor": "pms",
+          "shortTitle": "PMS",
+          "title": "Portfolio Management Services (PMS)",
+          "imageAlt": "Private wealth management boardroom overlooking financial skyline",
+          "summary": "High-conviction, actively managed direct equity portfolios built for HNI wealth creation.",
+          "points": [
+            "Transparent direct demat shareholding structure",
+            "Curated SEBI-registered PMS strategy evaluation"
+          ]
+        },
+        {
+          "slug": "aif",
+          "anchor": "aif",
+          "shortTitle": "AIF",
+          "title": "Alternative Investment Funds (AIF)",
+          "imageAlt": "Modern architectural landmark representing alternative institutional assets",
+          "summary": "Diversify beyond conventional markets via SEBI-regulated Category I, II & III alternative funds.",
+          "points": [
+            "Private credit, long-short & growth fund access",
+            "Suitability, lock-in & taxation review"
+          ]
+        },
+        {
+          "slug": "listed-equity",
+          "anchor": "listed-equity",
+          "shortTitle": "Listed Equity",
+          "title": "Listed Equity",
+          "imageAlt": "Financial district skyline representing listed NSE and BSE equity markets",
+          "summary": "Research-led direct equity portfolios across quality NSE & BSE businesses with valuation discipline.",
+          "points": [
+            "Core blue-chip & structural growth selection",
+            "Risk-managed allocation without daily tip-chasing"
+          ]
+        },
+        {
+          "slug": "unlisted-equity",
+          "anchor": "unlisted-equity",
+          "shortTitle": "Unlisted Equity",
+          "title": "Unlisted Equity",
+          "imageAlt": "Modern enterprise innovation atrium representing emerging pre-IPO companies",
+          "summary": "Selective pre-IPO and private-market opportunities evaluated for fundamentals and liquidity fit.",
+          "points": [
+            "Pre-IPO business & valuation diligence",
+            "Prudent satellite allocation & horizon alignment"
           ]
         }
       ]
@@ -174,7 +258,7 @@
     "banner": {
       "eyebrow": "Start With Clarity",
       "heading": "Ready for a Calm, Honest Review of Your Finances?",
-      "description": "Book a no-obligation 30-minute consultation in English or Marathi to review your SIPs, insurance adequacy, or tax-saving strategy.",
+      "description": "Book a no-obligation 30-minute consultation to review your SIPs, insurance adequacy, tax strategy, or wealth portfolio.",
       "primaryCta": "Schedule Consultation",
       "secondaryCta": "WhatsApp +91 95610 01821"
     }
@@ -218,6 +302,7 @@
         "slug": "mutual-funds",
         "anchor": "mutual-funds",
         "title": "Mutual Funds & SIP",
+        "imageAlt": "Indian couple planning long-term Mutual Fund SIP goals at home",
         "tagline": "Disciplined wealth creation tailored to short-, medium-, and long-term goals.",
         "whoFor": "Salaried professionals, business owners, and families building long-term wealth systematically without tracking stock tickers daily.",
         "included": [
@@ -232,6 +317,7 @@
         "slug": "financial-planning",
         "anchor": "financial-planning",
         "title": "Financial Planning",
+        "imageAlt": "Modern Indian family looking ahead toward future milestones",
         "tagline": "Connecting every rupee you earn to measurable family milestones.",
         "whoFor": "Young couples, mid-career families, and pre-retirees who want one coherent plan instead of ad-hoc investments.",
         "included": [
@@ -246,6 +332,7 @@
         "slug": "insurance",
         "anchor": "insurance",
         "title": "Insurance",
+        "imageAlt": "Multi-generational Indian family enjoying peaceful protection and care",
         "tagline": "Pure risk protection so unexpected medical or life events never derail your goals.",
         "whoFor": "Earning members with financial dependents, aging parents, or outstanding loans.",
         "included": [
@@ -260,6 +347,7 @@
         "slug": "tax-portfolio",
         "anchor": "tax-portfolio",
         "title": "Tax Saving & Portfolio Review",
+        "imageAlt": "Structured executive advisory desk for tax and portfolio clarity",
         "tagline": "Streamline legacy investments and align tax savings with long-term growth.",
         "whoFor": "Taxpayers scrambling in March or investors holding 15+ scattered schemes without knowing true net returns.",
         "included": [
@@ -269,13 +357,73 @@
           "Consolidation of legacy investments into a simpler, trackable structure"
         ],
         "cadence": "Mid-year tax check (Oct–Dec) and structured portfolio cleanup every 12 months."
+      },
+      {
+        "slug": "pms",
+        "anchor": "pms",
+        "title": "Portfolio Management Services (PMS)",
+        "imageAlt": "Private wealth management boardroom overlooking financial skyline",
+        "tagline": "Concentrated, research-driven direct equity portfolios crafted for HNI wealth compounding.",
+        "whoFor": "High-net-worth individuals, entrepreneurs, and family offices (minimum ₹50 lakh per SEBI guidelines) seeking active alpha beyond standard mutual funds.",
+        "included": [
+          "Objective evaluation across SEBI-registered PMS strategies (large, multi-cap, flexi & thematic)",
+          "Transparent individual demat ownership with clear fee & performance attribution comparison",
+          "Alignment of PMS allocation with your overall core mutual fund and debt asset mix",
+          "Capital-gains and liquidity awareness before onboarding"
+        ],
+        "cadence": "Quarterly strategy performance review and annual manager-style & concentration check."
+      },
+      {
+        "slug": "aif",
+        "anchor": "aif",
+        "title": "Alternative Investment Funds (AIF)",
+        "imageAlt": "Modern architectural landmark representing alternative institutional assets",
+        "tagline": "Sophisticated SEBI-regulated alternative strategies for institutional-grade diversification.",
+        "whoFor": "Qualified HNI and ultra-HNI investors (minimum ₹1 crore per SEBI AIF norms) looking to diversify into private credit, structured growth, pre-IPO, or hedged equity strategies.",
+        "included": [
+          "Category I, II & III AIF screening across risk, tenure, drawdown, and strategy mandate",
+          "Clear explanation of lock-in schedules, drawdown calls, hurdle rates, and tax pass-through",
+          "Portfolio-level correlation check so alternatives genuinely diversify core holdings",
+          "Ongoing reporting follow-up across the fund lifecycle"
+        ],
+        "cadence": "Quarterly fund update walkthrough and annual capital-allocation & liquidity check."
+      },
+      {
+        "slug": "listed-equity",
+        "anchor": "listed-equity",
+        "title": "Listed Equity",
+        "imageAlt": "Financial district skyline representing listed NSE and BSE equity markets",
+        "tagline": "Disciplined direct ownership in quality NSE & BSE businesses for long-term wealth.",
+        "whoFor": "Investors who want structured exposure to quality Indian listed companies alongside their core mutual funds, without falling for daily trading noise.",
+        "included": [
+          "Quality-business screening across earnings durability, balance sheet strength, and governance",
+          "Position sizing and sector diversification to avoid single-stock concentration risk",
+          "Review of legacy direct stock holdings to prune chronic laggards responsibly",
+          "Disciplined entry, rebalancing, and tax-harvesting framework"
+        ],
+        "cadence": "Semi-annual fundamental review and earnings-cycle check on core holdings."
+      },
+      {
+        "slug": "unlisted-equity",
+        "anchor": "unlisted-equity",
+        "title": "Unlisted Equity",
+        "imageAlt": "Modern enterprise innovation atrium representing emerging pre-IPO companies",
+        "tagline": "Selective pre-IPO & private-market opportunities approached with rigorous diligence.",
+        "whoFor": "Experienced, patient investors willing to allocate a prudent satellite portion of wealth into high-growth private businesses prior to potential public listing.",
+        "included": [
+          "Business model, financial track record, and peer valuation benchmarking",
+          "Clear assessment of illiquidity risk, lock-in rules post-IPO, and exit pathways",
+          "Strict position-sizing guidance so unlisted shares remain a balanced satellite sleeve",
+          "Dematerialized share transfer and documentation support"
+        ],
+        "cadence": "Periodic corporate milestone tracking and pre-/post-listing liquidity planning."
       }
     ]
   },
   "aboutPage": {
     "eyebrow": "Meet Your Financial Adviser",
     "heading": "Sachin Jagtap — Founder, Right Investment",
-    "intro": "Right Investment was built with a straightforward belief: Indian families deserve clear, honest, unhurried financial guidance in the language they think in—whether English or Marathi.",
+    "intro": "Right Investment was built with a straightforward belief: Indian families deserve clear, honest, unhurried financial guidance tailored to their real goals.",
     "bioParagraphs": [
       "Too many households end up holding mismatched insurance policies, redundant mutual funds, and last-minute tax-saving products bought from unrelated contacts. Without a unified strategy, hard-earned savings work below their potential.",
       "At Right Investment, Sachin Jagtap works closely with salaried professionals, families, and small business owners to replace guesswork with structure: securing family risk first, mapping every SIP to a real milestone, and staying accountable through market cycles.",
@@ -287,7 +435,7 @@
     "credentials": [
       {
         "label": "AMFI Registration (ARN)",
-        "value": "ARN-XXXXXX (To be updated)"
+        "value": "ARN-142067"
       },
       {
         "label": "EUIN",
@@ -355,6 +503,10 @@
         "financial-planning": "Financial Planning",
         "insurance": "Insurance (Term Life / Health)",
         "tax-portfolio": "Tax Saving & Portfolio Review",
+        "pms": "Portfolio Management Services (PMS)",
+        "aif": "Alternative Investment Funds (AIF)",
+        "listed-equity": "Listed Equity",
+        "unlisted-equity": "Unlisted Equity (Pre-IPO)",
         "general": "General Financial Review"
       },
       "preferredLanguageLabel": "Preferred Consultation Language *",
@@ -427,7 +579,7 @@
     ]
   },
   "footer": {
-    "description": "Calm, bilingual financial guidance for Indian families across Mutual Funds & SIP, Financial Planning, Insurance, and Tax & Portfolio Reviews.",
+    "description": "Calm, structured wealth guidance for Indian families and HNIs across Mutual Funds, Financial Planning, Insurance, Tax Review, PMS, AIF, and Listed & Unlisted Equity.",
     "quickLinksTitle": "Explore",
     "servicesTitle": "Core Services",
     "contactTitle": "Contact & Compliance",

@@ -1,4 +1,11 @@
-import { Phone, WhatsappLogo, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
+import {
+  ArrowUpRight,
+  FacebookLogo,
+  InstagramLogo,
+  Phone,
+  WhatsappLogo,
+  YoutubeLogo,
+} from '@phosphor-icons/react/dist/ssr';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
@@ -190,9 +197,50 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-2 border-t border-white/15 pt-5 text-xs text-[var(--color-on-brand-muted)] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-white/15 pt-5 text-xs text-[var(--color-on-brand-muted)] sm:flex-row sm:items-center">
           <p>{t('copyright', { year: currentYear })}</p>
-          <p className="numeric-tabular">{ADVISER_CONFIG.phoneDisplay}</p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <nav aria-label={t('followUsLabel')} className="flex items-center gap-2">
+              <a
+                href={ADVISER_CONFIG.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('facebookLabel')}
+                title="Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:border-[var(--color-gold-on-brand)]/60 hover:bg-white/20 hover:text-[var(--color-gold-on-brand)]"
+              >
+                <FacebookLogo size={20} weight="regular" aria-hidden="true" />
+              </a>
+              <a
+                href={ADVISER_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('instagramLabel')}
+                title="Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:border-[var(--color-gold-on-brand)]/60 hover:bg-white/20 hover:text-[var(--color-gold-on-brand)]"
+              >
+                <InstagramLogo size={20} weight="regular" aria-hidden="true" />
+              </a>
+              <a
+                href={ADVISER_CONFIG.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('youtubeLabel')}
+                title="YouTube"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:border-[var(--color-gold-on-brand)]/60 hover:bg-white/20 hover:text-[var(--color-gold-on-brand)]"
+              >
+                <YoutubeLogo size={20} weight="regular" aria-hidden="true" />
+              </a>
+            </nav>
+            <span aria-hidden="true" className="hidden h-4 w-px bg-white/20 sm:inline-block" />
+            <a
+              href={ADVISER_CONFIG.phoneHref}
+              className="numeric-tabular font-medium text-white/90 transition-colors hover:text-white"
+            >
+              {ADVISER_CONFIG.phoneDisplay}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

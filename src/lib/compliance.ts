@@ -47,6 +47,10 @@ export const ADVISER_CONFIG = {
   smartOdrUrl: 'https://smartodr.in/',
   amfiUrl: 'https://www.amfiindia.com/',
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || '',
+  // Social Media Links
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100077826023058',
+  instagramUrl: 'https://www.instagram.com/sachin_d_jagtap/',
+  youtubeUrl: 'https://youtube.com/@RightInvestment-z7p',
 } as const;
 
 export function getWhatsAppHref(locale: AppLocale, topic?: ServiceTopic): string {

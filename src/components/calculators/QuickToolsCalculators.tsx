@@ -35,6 +35,7 @@ import {
   KpiCard,
   SliderField,
 } from './CalculatorControls';
+import type { CalculatorPdfMeta } from '@/lib/calculator-pdf-types';
 
 export type QuickToolSlug =
   | 'single-amount'
@@ -92,9 +93,54 @@ function SingleAmountCalculator() {
   const result = React.useMemo(() => calculateSingleAmount(input), [input]);
   const isPV = input.mode === 'pv';
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'single-amount',
+    categoryLabel: 'Quick Tools',
+    title: `Single Amount (${isPV ? 'Present Value' : 'Future Value'})`,
+    subtitle: 'Present Value & Future Value of a lump sum',
+    inputs: [
+      {
+        label: 'Calculation Mode',
+        value: isPV ? 'Present Value' : 'Future Value',
+      },
+      {
+        label: isPV ? 'Future Amount Expected' : 'Present Investment Amount',
+        value: formatINR(input.amount),
+      },
+      { label: 'After Years', value: `${input.afterYears} Yrs` },
+      {
+        label: isPV ? 'Inflation / Discounting Rate' : 'Expected Return Rate',
+        value: `${input.rate}% p.a.`,
+      },
+    ],
+    heroKpi: {
+      label: isPV ? "Today's Present Value" : 'Projected Future Value',
+      value: formatINR(result.resultAmount),
+      subtext: isPV
+        ? `Purchasing power of ${formatINR(input.amount)} after ${input.afterYears} yrs @ ${input.rate}%`
+        : `Compounded value of ${formatINR(input.amount)} after ${input.afterYears} yrs @ ${input.rate}%`,
+      tone: isPV ? 'primary' : 'growth',
+    },
+    secondaryKpis: [
+      {
+        label: isPV ? 'Future Expected Amount' : 'Initial Amount',
+        value: formatINR(input.amount),
+        subtext: `Horizon: ${input.afterYears} year${input.afterYears === 1 ? '' : 's'}`,
+        tone: 'neutral',
+      },
+      {
+        label: isPV ? 'Inflation Erosion' : 'Compounding Gain',
+        value: formatINR(result.differenceAmount),
+        subtext: `At ${input.rate}% annual rate`,
+        tone: isPV ? 'warning' : 'growth',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_SINGLE_AMOUNT_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <ModeToggle
@@ -267,9 +313,51 @@ function IrregularCashFlowCalculator() {
     });
   };
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'irregular-cash-flow',
+    categoryLabel: 'Quick Tools',
+    title: `Irregular Cash Flow (${isPV ? 'Present Value' : 'Future Value'})`,
+    subtitle: 'PV / FV across uneven future receivables or outflows',
+    inputs: [
+      {
+        label: 'Calculation Mode',
+        value: isPV ? 'Present Value' : 'Future Value',
+      },
+      {
+        label: isPV ? 'Inflation / Discounting Rate' : 'Expected Return Rate',
+        value: `${input.rate}% p.a.`,
+      },
+      {
+        label: 'Cash Flow Entries',
+        value: `${result.computedRows.length} entries`,
+      },
+    ],
+    heroKpi: {
+      label: isPV ? 'Combined Present Value' : 'Combined Future Value',
+      value: formatINR(result.totalAdjusted),
+      subtext: `Across ${result.computedRows.length} cash flows @ ${input.rate}% p.a.`,
+      tone: isPV ? 'primary' : 'growth',
+    },
+    secondaryKpis: [
+      {
+        label: 'Total Nominal Cash Flow',
+        value: formatINR(result.totalNominal),
+        subtext: `Sum of all ${result.computedRows.length} entries`,
+        tone: 'neutral',
+      },
+      {
+        label: isPV ? 'Time Discounting Impact' : 'Compounding Gain',
+        value: formatINR(result.differenceAmount),
+        subtext: 'Difference vs. nominal total',
+        tone: isPV ? 'warning' : 'growth',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_IRREGULAR_CASH_FLOW_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <ModeToggle
@@ -522,9 +610,61 @@ function WeightedAverageReturnsCalculator() {
     });
   };
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'weighted-avg',
+    categoryLabel: 'Quick Tools',
+    title: 'Weighted Avg. Returns',
+    subtitle: 'Blended CAGR & future value across multiple assets',
+    inputs: [
+      { label: 'Investment Horizon', value: `${input.afterYears} Yrs` },
+      {
+        label: 'Portfolio Asset Classes',
+        value: `${result.computedRows.length} assets`,
+      },
+    ],
+    heroKpi: {
+      label: 'Estimated Future Value',
+      value: formatINR(result.estimatedFutureValue),
+      subtext: `${formatCompactINR(result.estimatedFutureValue)} after ${input.afterYears} years`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Weighted Avg. Return',
+        value: `${result.weightedAvgReturn.toFixed(2)}%`,
+        subtext: 'Blended portfolio CAGR',
+        tone: 'growth',
+      },
+      {
+        label: 'Total Invested Amount',
+        value: formatINR(result.totalInvested),
+        subtext: `Est. gain: ${formatINR(result.estimatedGain)}`,
+        tone: 'neutral',
+      },
+    ],
+    extraSubTable: {
+      title: 'Portfolio Asset Allocation & Weights',
+      headers: [
+        'Asset Class',
+        'Invested Amount',
+        'Weight',
+        'Return (% p.a.)',
+        'Projected FV',
+      ],
+      rows: result.computedRows.map((row) => [
+        row.label,
+        formatINR(row.amount),
+        `${row.weightPercent}%`,
+        `${row.returnRate}%`,
+        formatINR(row.futureValue),
+      ]),
+    },
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_WEIGHTED_AVG_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <SliderField

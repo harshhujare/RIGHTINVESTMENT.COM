@@ -29,10 +29,12 @@ import {
   ChartContainer,
   ExistingInvestmentsControl,
   ExpandableSection,
+  formatStepUpSummary,
   KpiCard,
   SliderField,
   StepUpControl,
 } from './CalculatorControls';
+import type { CalculatorPdfMeta } from '@/lib/calculator-pdf-types';
 
 export type LifeGoalSlug =
   | 'retirement'
@@ -91,9 +93,98 @@ function PlanYourRetirementCalculator() {
   const assumptionsSummary = `Life Exp. ${input.lifeExpectancy} yrs · Pre-Ret. Inf. ${input.preRetInflation}% · Kitty Return ${input.postRetReturn}%`;
   const isSurplus = result.shortfallOrSurplus >= 0;
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'retirement',
+    categoryLabel: 'Life Goal Calculators',
+    title: 'Plan Your Retirement',
+    subtitle: 'Retirement kitty & post-retirement monthly drawdown',
+    inputs: [
+      { label: 'Present Age', value: `${input.presentAge} Yrs` },
+      {
+        label: 'Retirement Age',
+        value: `${input.retirementAge} Yrs (${result.yearsToRetire} yrs to retire)`,
+      },
+      {
+        label: 'Current Monthly Expenses',
+        value: formatINR(input.monthlyExpenses),
+      },
+      {
+        label: 'Pre-Retirement Return',
+        value: `${input.expectedReturn}% p.a.`,
+      },
+      { label: 'SIP Step-Up', value: formatStepUpSummary(input.stepUp) },
+      {
+        label: 'Existing Investments',
+        value:
+          input.existingAmount > 0
+            ? `${formatINR(input.existingAmount)} @ ${input.existingReturn}% p.a.`
+            : 'Nil',
+      },
+      {
+        label: 'Life Expectancy',
+        value: `${input.lifeExpectancy} Yrs (${result.yearsInRetirement} yrs in retirement)`,
+      },
+      {
+        label: 'Pre-Retirement Inflation',
+        value: `${input.preRetInflation}% p.a.`,
+      },
+      {
+        label: 'Post-Retirement Kitty Return',
+        value: `${input.postRetReturn}% p.a.`,
+      },
+      {
+        label: 'Post-Retirement Inflation',
+        value: `${input.postRetInflation}% p.a.`,
+      },
+    ],
+    heroKpi: {
+      label: 'Recommended Retirement Kitty',
+      value: formatINR(result.recommendedKitty),
+      subtext: `${formatCompactINR(result.recommendedKitty)} required at age ${input.retirementAge}`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Monthly Expenses at Retirement',
+        value: formatINR(result.monthlyExpensesAtRetirement),
+        subtext: `At ${input.preRetInflation}% inflation over ${result.yearsToRetire} yrs`,
+        tone: 'neutral',
+      },
+      {
+        label: 'Existing Investments FV',
+        value: formatINR(result.existingFV),
+        subtext:
+          input.existingAmount > 0
+            ? `${formatINR(input.existingAmount)} @ ${input.existingReturn}% p.a.`
+            : 'No existing allocation entered',
+        tone: 'growth',
+      },
+      {
+        label: isSurplus ? 'Surplus Above Target' : 'Shortfall to Target Kitty',
+        value: formatINR(result.shortfallOrSurplus),
+        subtext: isSurplus
+          ? 'Existing corpus covers your retirement goal'
+          : 'Funded via the Monthly / Yearly / One-Time plan below',
+        tone: isSurplus ? 'growth' : 'warning',
+      },
+    ],
+    extraSubTable: {
+      title: 'Required Investment Options (Choose Any One)',
+      headers: ['Monthly SIP', 'Yearly Investment', 'One-Time Lump Sum'],
+      rows: [
+        [
+          formatINR(result.requiredMonthly),
+          formatINR(result.requiredYearly),
+          formatINR(result.requiredOneTime),
+        ],
+      ],
+    },
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_RETIREMENT_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <SliderField
@@ -366,9 +457,87 @@ function StandardLifeGoalCalculator({
   const displayTitle =
     showGoalName && input.goalName?.trim() ? input.goalName.trim() : title;
 
+  const pdfTitle =
+    showGoalName && input.goalName?.trim() && input.goalName.trim() !== title
+      ? `${title} — ${input.goalName.trim()}`
+      : title;
+
+  const pdfSubtitleMap: Record<Exclude<LifeGoalSlug, 'retirement'>, string> = {
+    'child-education': 'Education inflation-adjusted corpus & SIP options',
+    'child-marriage': 'Long-term family celebration goal planner',
+    'other-goal': 'Custom goal name, horizon & funding options',
+  };
+
+  const pdfMeta: CalculatorPdfMeta = {
+    slug,
+    categoryLabel: 'Life Goal Calculators',
+    title: pdfTitle,
+    subtitle: pdfSubtitleMap[slug],
+    inputs: [
+      ...(showGoalName
+        ? [{ label: 'Goal Name', value: displayTitle }]
+        : []),
+      {
+        label: 'Years Remaining to Goal',
+        value: `${input.yearsRemaining} Yrs`,
+      },
+      { label: 'Estimated Cost Today', value: formatINR(input.costToday) },
+      { label: 'Expected Inflation', value: `${input.inflation}% p.a.` },
+      {
+        label: 'Expected Investment Returns',
+        value: `${input.expectedReturn}% p.a.`,
+      },
+      { label: 'SIP Step-Up', value: formatStepUpSummary(input.stepUp) },
+      {
+        label: 'Existing Investments',
+        value:
+          input.existingAmount > 0
+            ? `${formatINR(input.existingAmount)} @ ${input.existingReturn}% p.a.`
+            : 'Nil',
+      },
+    ],
+    heroKpi: {
+      label: `Recommended Target (${displayTitle})`,
+      value: formatINR(result.targetAmount),
+      subtext: `${formatCompactINR(result.targetAmount)} after ${input.yearsRemaining} yrs @ ${input.inflation}% inflation`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Future Value of Existing',
+        value: formatINR(result.existingFV),
+        subtext:
+          input.existingAmount > 0
+            ? `${formatINR(input.existingAmount)} @ ${input.existingReturn}% p.a.`
+            : 'No existing corpus allocated',
+        tone: 'growth',
+      },
+      {
+        label: isSurplus ? 'Surplus Above Goal' : 'Shortfall to Target',
+        value: formatINR(result.shortfallOrSurplus),
+        subtext: isSurplus
+          ? 'Existing corpus meets the goal'
+          : 'Cover via investment plan below',
+        tone: isSurplus ? 'growth' : 'warning',
+      },
+    ],
+    extraSubTable: {
+      title: 'Required Investment Options (Choose Any One)',
+      headers: ['Monthly SIP', 'Yearly Investment', 'One-Time Lump Sum'],
+      rows: [
+        [
+          formatINR(result.requiredMonthly),
+          formatINR(result.requiredYearly),
+          formatINR(result.requiredOneTime),
+        ],
+      ],
+    },
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(defaultInput)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           {showGoalName && (

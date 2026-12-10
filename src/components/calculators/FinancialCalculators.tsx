@@ -34,10 +34,12 @@ import {
   AmountField,
   CalculatorFourSectionLayout,
   ChartContainer,
+  formatStepUpSummary,
   KpiCard,
   SliderField,
   StepUpControl,
 } from './CalculatorControls';
+import type { CalculatorPdfMeta } from '@/lib/calculator-pdf-types';
 
 export type FinancialSlug =
   | 'sip-growth'
@@ -51,9 +53,49 @@ function SipGrowthCalculator() {
   const result = React.useMemo(() => calculateSipGrowth(input), [input]);
   const hasStepUp = input.stepUp.mode !== 'none' && input.stepUp.value > 0;
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'sip-growth',
+    categoryLabel: 'Financial Calculators',
+    title: 'SIP Growth',
+    subtitle: 'Future value & growth multiple with optional Step-Up',
+    inputs: [
+      {
+        label: 'Monthly Investment Amount',
+        value: formatINR(input.monthlyInvestment),
+      },
+      {
+        label: 'Investment Period',
+        value: `${input.years} Yrs (${input.years * 12} instalments)`,
+      },
+      { label: 'Expected Returns', value: `${input.expectedReturn}% p.a.` },
+      { label: 'SIP Step-Up', value: formatStepUpSummary(input.stepUp) },
+    ],
+    heroKpi: {
+      label: 'Estimated Future Value',
+      value: formatINR(result.estimatedFutureValue),
+      subtext: `${formatCompactINR(result.estimatedFutureValue)} · Growth multiple ${result.growthMultiple} times`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Total Amount Invested',
+        value: formatINR(result.totalInvested),
+        subtext: `Over ${input.years} years (${input.years * 12} instalments)`,
+        tone: 'neutral',
+      },
+      {
+        label: 'Estimated Wealth Gain',
+        value: formatINR(result.wealthGain),
+        subtext: `${result.growthMultiple}x total wealth multiple`,
+        tone: 'growth',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_SIP_GROWTH_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <AmountField
@@ -219,9 +261,53 @@ function SipNeedCalculator() {
   const [input, setInput] = React.useState<SipNeedInput>(DEFAULT_SIP_NEED_INPUT);
   const result = React.useMemo(() => calculateSipNeed(input), [input]);
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'sip-need',
+    categoryLabel: 'Financial Calculators',
+    title: 'SIP Need',
+    subtitle: 'Exact monthly SIP required for an inflation-adjusted goal',
+    inputs: [
+      {
+        label: "Target Amount (Today's Value)",
+        value: formatINR(input.targetAmountToday),
+      },
+      { label: 'Investment Period', value: `${input.years} Yrs` },
+      { label: 'Expected Returns', value: `${input.expectedReturn}% p.a.` },
+      { label: 'Expected Inflation', value: `${input.inflation}% p.a.` },
+      { label: 'SIP Step-Up', value: formatStepUpSummary(input.stepUp) },
+    ],
+    heroKpi: {
+      label: 'Required Monthly SIP Amount',
+      value: formatINR(result.requiredSipAmount),
+      subtext: `Starting monthly SIP to achieve ${formatCompactINR(result.targetAmountRequired)}`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Target Amount Required',
+        value: formatINR(result.targetAmountRequired),
+        subtext: `Inflation-adjusted in ${input.years} yrs`,
+        tone: 'neutral',
+      },
+      {
+        label: 'Projected Investment',
+        value: formatINR(result.projectedInvestment),
+        subtext: 'Total SIP outflow',
+        tone: 'neutral',
+      },
+      {
+        label: 'Estimated Gain & Multiple',
+        value: `${formatINR(result.estimatedGain)} (${result.growthMultiple}x)`,
+        subtext: 'Wealth created through compounding',
+        tone: 'growth',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_SIP_NEED_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <AmountField
@@ -389,9 +475,49 @@ function SipDelayCostCalculator() {
   const result = React.useMemo(() => calculateSipDelayCost(input), [input]);
   const maxDelay = Math.max(1, input.years * 12 - 1);
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'sip-delay',
+    categoryLabel: 'Financial Calculators',
+    title: 'SIP Delay Cost',
+    subtitle: 'See the compounding cost of postponing your SIP start',
+    inputs: [
+      {
+        label: 'Monthly Investment Amount',
+        value: formatINR(input.monthlyInvestment),
+      },
+      { label: 'Investment Period', value: `${input.years} Yrs` },
+      { label: 'Expected Returns', value: `${input.expectedReturn}% p.a.` },
+      {
+        label: 'Delay in Starting SIP',
+        value: `${input.delayMonths} Month${input.delayMonths === 1 ? '' : 's'}`,
+      },
+    ],
+    heroKpi: {
+      label: 'Estimated SIP Delay Cost',
+      value: formatINR(result.delayCost),
+      subtext: `Opportunity cost of waiting ${input.delayMonths} month${input.delayMonths === 1 ? '' : 's'}`,
+      tone: 'warning',
+    },
+    secondaryKpis: [
+      {
+        label: 'Projected FV (Without Delay)',
+        value: formatINR(result.fvWithoutDelay),
+        subtext: `Invested: ${formatINR(result.investedWithoutDelay)}`,
+        tone: 'growth',
+      },
+      {
+        label: 'Projected FV (With Delay)',
+        value: formatINR(result.fvWithDelay),
+        subtext: `Invested: ${formatINR(result.investedWithDelay)}`,
+        tone: 'primary',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_SIP_DELAY_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <AmountField
@@ -556,9 +682,58 @@ function SwpCalculator() {
     ? 'Runs till perpetuity'
     : `${result.estimatedFullLifeInstalments} mos (~${(result.estimatedFullLifeInstalments / 12).toFixed(1)} yrs)`;
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'swp',
+    categoryLabel: 'Financial Calculators',
+    title: 'SWP Calculator',
+    subtitle: 'Systematic withdrawal plan longevity & ending corpus',
+    inputs: [
+      {
+        label: 'Initial Investment Amount',
+        value: formatINR(input.initialInvestment),
+      },
+      {
+        label: 'Monthly Withdrawal Amount',
+        value: formatINR(input.monthlyWithdrawal),
+      },
+      {
+        label: 'Annual Withdrawal Increase',
+        value: input.increaseYearly
+          ? `Yes (${input.yearlyIncreasePercent}% p.a.)`
+          : 'No (Fixed Payout)',
+      },
+      { label: 'Expected Returns', value: `${input.expectedReturn}% p.a.` },
+      { label: 'SWP Start After', value: `${input.startAfterYears} Yrs` },
+      { label: 'Investment Horizon', value: `${input.horizonYears} Yrs` },
+    ],
+    heroKpi: {
+      label: 'Period End Corpus Value',
+      value: formatINR(result.periodEndValue),
+      subtext: `Remaining balance after ${input.horizonYears} years (${formatCompactINR(result.periodEndValue)})`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Total Amount Withdrawn',
+        value: formatINR(result.totalWithdrawn),
+        subtext: `${result.fullInstalmentsWithdrawn} instalments (last: ${result.lastInstalmentDateLabel})`,
+        tone: 'growth',
+      },
+      {
+        label: 'Estimated Full SWP Life',
+        value: lifeSummary,
+        subtext: result.isPerpetual
+          ? 'Corpus keeps compounding above payouts'
+          : 'Total duration corpus sustains withdrawals',
+        tone: result.isPerpetual ? 'growth' : 'neutral',
+      },
+    ],
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_SWP_INPUT)}
+      pdfMeta={pdfMeta}
       inputs={
         <>
           <AmountField
@@ -772,9 +947,73 @@ function EmiCalculator() {
   const [input, setInput] = React.useState<EmiInput>(DEFAULT_EMI_INPUT);
   const result = React.useMemo(() => calculateEmi(input), [input]);
 
+  const pdfMeta: CalculatorPdfMeta = {
+    slug: 'emi',
+    categoryLabel: 'Financial Calculators',
+    title: 'EMI Calculator',
+    subtitle: 'Loan EMI, interest burden & mid-tenure balance check',
+    inputs: [
+      { label: 'Loan Amount', value: formatINR(input.loanAmount) },
+      {
+        label: 'Loan Duration',
+        value: `${input.loanDurationYears} Yrs (${input.loanDurationYears * 12} mos)`,
+      },
+      { label: 'Rate of Interest', value: `${input.interestRate}% p.a.` },
+      {
+        label: 'Check Loan Status After',
+        value:
+          result.checkAfterYears > 0
+            ? `After ${result.checkAfterYears} Year${result.checkAfterYears === 1 ? '' : 's'}`
+            : 'Not selected',
+      },
+    ],
+    heroKpi: {
+      label: 'Estimated Monthly EMI',
+      value: formatINR(result.monthlyEmi),
+      subtext: `For ${input.loanDurationYears * 12} monthly instalments @ ${input.interestRate}% p.a.`,
+      tone: 'primary',
+    },
+    secondaryKpis: [
+      {
+        label: 'Total Interest Payable',
+        value: formatINR(result.totalInterest),
+        subtext: `Principal: ${formatINR(input.loanAmount)}`,
+        tone: 'warning',
+      },
+      {
+        label: 'Total Amount You Will Pay',
+        value: formatINR(result.totalPayable),
+        subtext: formatCompactINR(result.totalPayable),
+        tone: 'neutral',
+      },
+    ],
+    ...(result.checkAfterYears > 0 && result.outstandingAfterX !== null
+      ? {
+          extraSubTable: {
+            title: `Mid-Tenure Loan Snapshot (After ${result.checkAfterYears} Year${result.checkAfterYears === 1 ? '' : 's'})`,
+            headers: [
+              'Outstanding Loan',
+              'Paid Till Date',
+              'Principal Paid',
+              'Interest Paid',
+            ],
+            rows: [
+              [
+                formatINR(result.outstandingAfterX),
+                formatINR(result.amountPaidTillDate ?? 0),
+                formatINR(result.principalPaidTillDate ?? 0),
+                formatINR(result.interestPaidTillDate ?? 0),
+              ],
+            ],
+          },
+        }
+      : {}),
+  };
+
   return (
     <CalculatorFourSectionLayout
       onReset={() => setInput(DEFAULT_EMI_INPUT)}
+      pdfMeta={pdfMeta}
       disclaimer="EMI figures are calculated using standard reducing-balance amortization. Actual lender schedules may vary based on reset dates, processing fees, or prepayments."
       inputs={
         <>

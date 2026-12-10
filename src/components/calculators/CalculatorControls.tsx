@@ -4,6 +4,7 @@ import * as React from 'react';
 import {
   ArrowCounterClockwise,
   CaretDown,
+  FilePdf,
   Minus,
   Plus,
   Table,
@@ -15,8 +16,12 @@ import {
   type StepUpConfig,
   type StepUpMode,
 } from '@/lib/calculators';
+import type { CalculatorPdfMeta } from '@/lib/calculator-pdf-types';
+import { generateCalculatorPdf } from '@/lib/calculator-pdf';
+import { captureChartSvgAsPng } from '@/lib/svg-chart-capture';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { GeneratePdfModal } from './GeneratePdfModal';
 
 interface AmountFieldProps {
   id: string;
@@ -647,6 +652,7 @@ export interface FourSectionLayoutProps {
   table: BreakdownTableProps;
   onReset: () => void;
   disclaimer?: string;
+  pdfMeta?: CalculatorPdfMeta;
 }
 
 export function CalculatorFourSectionLayout({
@@ -658,7 +664,29 @@ export function CalculatorFourSectionLayout({
   table,
   onReset,
   disclaimer = 'For educational illustration only. Calculated values use standard compound interest formulas at your chosen assumptions and do not guarantee future returns. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.',
+  pdfMeta,
 }: FourSectionLayoutProps) {
+  const chartWrapperRef = React.useRef<HTMLDivElement>(null);
+  const [pdfModalOpen, setPdfModalOpen] = React.useState(false);
+
+  const handleGeneratePdf = React.useCallback(
+    async (clientName: string, clientMobile?: string) => {
+      if (!pdfMeta) return;
+      const chartImage = await captureChartSvgAsPng(chartWrapperRef.current);
+      await generateCalculatorPdf({
+        clientName,
+        clientMobile,
+        meta: pdfMeta,
+        chartTitle,
+        legendItems,
+        chartImage,
+        table,
+        disclaimer,
+      });
+    },
+    [pdfMeta, chartTitle, legendItems, table, disclaimer],
+  );
+
   return (
     <div className="flex flex-col gap-8">
       {/* UPPER ROW: Section 1 (Inputs) + Section 2 (Large Highlighted Results) */}
@@ -685,10 +713,22 @@ export function CalculatorFourSectionLayout({
 
         {/* Section 2: Big Highlighted Results */}
         <div className="flex flex-col gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-2.5">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
               2. Calculation Results
             </h3>
+            {pdfMeta && (
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={() => setPdfModalOpen(true)}
+                className="min-h-[34px] px-3 py-1 text-xs font-semibold"
+              >
+                <FilePdf size={15} weight="fill" aria-hidden="true" />
+                <span>Generate PDF</span>
+              </Button>
+            )}
           </div>
           {results}
         </div>
@@ -720,19 +760,33 @@ export function CalculatorFourSectionLayout({
               </div>
             )}
           </div>
-          {chartNode}
+          <div ref={chartWrapperRef}>{chartNode}</div>
         </div>
 
         {/* Section 4: Year-by-Year Table */}
         <div className="flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
               <Table size={15} weight="regular" aria-hidden="true" />
               <span>4. {table.title ?? 'Year-by-Year Breakdown'}</span>
             </h3>
-            <span className="numeric-tabular text-xs font-medium text-[var(--color-muted-foreground)]">
-              {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="numeric-tabular text-xs font-medium text-[var(--color-muted-foreground)]">
+                {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'}
+              </span>
+              {pdfMeta && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setPdfModalOpen(true)}
+                  className="min-h-[30px] border border-[var(--color-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]"
+                >
+                  <FilePdf size={14} weight="fill" aria-hidden="true" />
+                  <span>Generate PDF</span>
+                </Button>
+              )}
+            </div>
           </div>
 
           <div
@@ -780,6 +834,16 @@ export function CalculatorFourSectionLayout({
       <p className="rounded-lg bg-[var(--color-muted)] px-4 py-3 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
         {disclaimer}
       </p>
+
+      {pdfMeta && (
+        <GeneratePdfModal
+          open={pdfModalOpen}
+          onOpenChange={setPdfModalOpen}
+          calculatorTitle={pdfMeta.title}
+          rowCount={table.rows.length}
+          onConfirm={handleGeneratePdf}
+        />
+      )}
     </div>
   );
 }

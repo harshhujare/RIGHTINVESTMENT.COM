@@ -32,7 +32,7 @@ export const ADVISER_CONFIG = {
   phoneHref: 'tel:+919561001821',
   whatsappNumber: '919561001821',
   // Editable contact & office placeholders
-  emailPlaceholder: 'advisory@rightinvestment.in',
+  emailPlaceholder: 'sachinjagtap5178@gmail.com',
   officeCityEn: 'Maharashtra, India (Online & In-Person Appointments)',
   officeCityMr: 'महाराष्ट्र, भारत (ऑनलाइन व प्रत्यक्ष भेट उपलब्ध)',
   officeHoursEn: 'Mon – Sat · 10:00 AM – 7:00 PM IST',

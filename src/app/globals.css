@@ -3,7 +3,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: calc(var(--header-height) + 16px);
     background-color: var(--color-background);
     color: var(--color-foreground);

@@ -5,6 +5,7 @@ import { HeroServiceSlider } from '@/components/sections/HeroServiceSlider';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesOverview } from '@/components/sections/ServicesOverview';
 import { AdvisoryProcess } from '@/components/sections/AdvisoryProcess';
+import { FounderQuoteBanner } from '@/components/sections/FounderQuoteBanner';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { ConsultationBanner } from '@/components/sections/ConsultationBanner';
 
@@ -23,6 +24,7 @@ export default async function HomePage({
       <HeroSection />
       <ServicesOverview />
       <AdvisoryProcess />
+      <FounderQuoteBanner />
       <TestimonialsSection />
       <ConsultationBanner />
     </>

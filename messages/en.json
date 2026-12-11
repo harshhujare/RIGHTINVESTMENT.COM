@@ -92,6 +92,10 @@
         "name": "Sachin Jagtap",
         "role": "Founder & Financial Adviser · Right Investment",
         "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment",
+        "chips": {
+          "credential": "AMFI Registered MFD",
+          "guidance": "Direct 1-on-1 Advisory"
+        },
         "focusHeading": "Complete Wealth Suite Under One Roof",
         "focusItems": [
           "Goal-linked Mutual Funds, Step-Up SIPs & Financial Roadmaps",
@@ -239,21 +243,28 @@
       "items": [
         {
           "quote": "Before meeting Sachin, I had six random policies and disconnected SIPs. Now our term protection, emergency fund, and retirement SIPs follow one clear plan.",
-          "name": "Salaried IT Professional",
-          "location": "Pune (Placeholder)"
+          "name": "Anil Patil",
+          "location": "Pune"
         },
         {
-          "quote": "Being able to discuss financial decisions with my parents in Marathi made everyone confident. Nothing felt rushed or forced.",
-          "name": "Small Business Owner",
-          "location": "Satara (Placeholder)"
+          "quote": "Being able to discuss financial decisions with my parents everyone confident. Nothing felt rushed or forced.",
+          "name": "Hidayat Monoli -Business Owner",
+          "location": "Kolhapur"
         },
         {
           "quote": "During market volatility, having a calm portfolio check-in kept us from stopping our children's education SIP at the worst time.",
-          "name": "Medical Practitioner",
-          "location": "Navi Mumbai (Placeholder)"
+          "name": "Rajesh Pathak",
+          "location": "Navi Mumbai"
         }
       ],
       "viewAboutLink": "Read more about Sachin Jagtap's approach"
+    },
+    "founderQuote": {
+      "eyebrow": "Founder's Philosophy",
+      "quote": "True wealth management is not just about growing assets, but about creating a legacy that spans generations. It's about making informed, disciplined decisions today that secure your family's tomorrow.",
+      "name": "Sachin Jagtap",
+      "role": "Founder & Financial Adviser · Right Investment",
+      "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment"
     },
     "banner": {
       "eyebrow": "Start With Clarity",

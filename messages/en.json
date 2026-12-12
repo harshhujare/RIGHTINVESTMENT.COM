@@ -88,10 +88,10 @@
         }
       ],
       "spotlight": {
-        "eyebrow": "Adviser Spotlight",
+        "eyebrow": "Distributor Spotlight",
         "name": "Sachin Jagtap",
-        "role": "Founder & Financial Adviser · Right Investment",
-        "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment",
+        "role": "Founder & Financial Distributor · Right Investment",
+        "portraitAlt": "Sachin Jagtap — Founder and Financial Distributor at Right Investment",
         "chips": {
           "credential": "AMFI Registered MFD",
           "guidance": "Direct 1-on-1 Advisory"
@@ -263,8 +263,8 @@
       "eyebrow": "Founder's Philosophy",
       "quote": "True wealth management is not just about growing assets, but about creating a legacy that spans generations. It's about making informed, disciplined decisions today that secure your family's tomorrow.",
       "name": "Sachin Jagtap",
-      "role": "Founder & Financial Adviser · Right Investment",
-      "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment"
+      "role": "Founder & Financial Distributor · Right Investment",
+      "portraitAlt": "Sachin Jagtap — Founder and Financial Distributor at Right Investment"
     },
     "banner": {
       "eyebrow": "Start With Clarity",
@@ -432,7 +432,7 @@
     ]
   },
   "aboutPage": {
-    "eyebrow": "Meet Your Financial Adviser",
+    "eyebrow": "Meet Your Financial Distributor",
     "heading": "Sachin Jagtap — Founder, Right Investment",
     "intro": "Right Investment was built with a straightforward belief: Indian families deserve clear, honest, unhurried financial guidance tailored to their real goals.",
     "bioParagraphs": [
@@ -440,7 +440,7 @@
       "At Right Investment, Sachin Jagtap works closely with salaried professionals, families, and small business owners to replace guesswork with structure: securing family risk first, mapping every SIP to a real milestone, and staying accountable through market cycles.",
       "This profile section is ready for Sachin Jagtap's full personal biography and years of practice details."
     ],
-    "portraitAlt": "Sachin Jagtap — Founder and Financial Adviser at Right Investment",
+    "portraitAlt": "Sachin Jagtap — Founder and Financial Distributor at Right Investment",
     "credentialsTitle": "Credentials & Regulatory Slots",
     "credentialsSubtitle": "Editable compliance slots—populate with verified numbers before going live.",
     "credentials": [
@@ -450,7 +450,7 @@
       },
       {
         "label": "EUIN",
-        "value": "E-XXXXXX (To be updated)"
+        "value": "E242743"
       },
       {
         "label": "IRDAI / PoSP Status",

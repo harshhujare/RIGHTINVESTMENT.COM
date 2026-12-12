@@ -310,8 +310,16 @@ export function calculateRetirementPlan(input: RetirementInput): RetirementResul
 
   const solved = solveGoalInvestments(netTarget, yearsToRetire, expectedReturn, input.stepUp);
 
-  // Build age-by-age accumulation & drawdown curve
-  const lifecycleRows: RetirementLifecycleRow[] = [];
+  // Build age-by-age accumulation curve from Present Age to Retirement Age
+  const lifecycleRows: RetirementLifecycleRow[] = [
+    {
+      age: presentAge,
+      year: 0,
+      phase: 'Accumulation',
+      corpusValue: Math.round(existingAmount),
+      annualExpenseOrInvested: Math.round(existingAmount),
+    },
+  ];
   const rPreM = effectiveMonthlyRate(expectedReturn);
   const rExistM = effectiveMonthlyRate(existingReturn);
   let sipBalance = 0;
@@ -334,27 +342,6 @@ export function calculateRetirementPlan(input: RetirementInput): RetirementResul
         annualExpenseOrInvested: Math.round(cumulativeInvested),
       });
     }
-  }
-
-  // Drawdown phase starts from total corpus at retirement (or recommendedKitty if surplus)
-  let postBalance = Math.max(recommendedKitty, sipBalance + existBalance);
-  let currentMonthlyExpense = monthlyExpensesAtRetirement;
-
-  for (let y = 1; y <= yearsInRetirement; y += 1) {
-    let yearlyDrawdown = 0;
-    for (let m = 0; m < 12; m += 1) {
-      const withdrawal = Math.min(postBalance, currentMonthlyExpense);
-      yearlyDrawdown += withdrawal;
-      postBalance = Math.max(0, (postBalance - withdrawal) * (1 + rPostM));
-      currentMonthlyExpense = currentMonthlyExpense * (1 + iPostM);
-    }
-    lifecycleRows.push({
-      age: retirementAge + y,
-      year: yearsToRetire + y,
-      phase: 'Retirement',
-      corpusValue: Math.round(postBalance),
-      annualExpenseOrInvested: Math.round(yearlyDrawdown),
-    });
   }
 
   return {

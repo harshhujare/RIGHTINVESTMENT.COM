@@ -39,7 +39,7 @@ export const ADVISER_CONFIG = {
   officeHoursMr: 'सोमवार – शनिवार · स. १०:०० ते सायं. ७:००',
   // Editable Indian Regulatory Registration Placeholders
   amfiArnPlaceholder: 'ARN-142067',
-  euinPlaceholder: 'E-XXXXXX (To be updated)',
+  euinPlaceholder: 'E242743',
   irdaiLicensePlaceholder: 'IRDAI / PoSP ID (To be updated)',
   sebiRiaPlaceholder: '', // Populate only if holding an active SEBI RIA registration
   // Official Grievance & Regulatory Redressal Links

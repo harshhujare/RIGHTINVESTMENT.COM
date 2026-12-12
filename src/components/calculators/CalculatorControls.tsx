@@ -650,6 +650,7 @@ export interface FourSectionLayoutProps {
   legendItems?: ChartLegendItem[];
   chartNode: React.ReactNode;
   table: BreakdownTableProps;
+  pdfTable?: BreakdownTableProps;
   onReset: () => void;
   disclaimer?: string;
   pdfMeta?: CalculatorPdfMeta;
@@ -662,6 +663,7 @@ export function CalculatorFourSectionLayout({
   legendItems = [],
   chartNode,
   table,
+  pdfTable,
   onReset,
   disclaimer = 'For educational illustration only. Calculated values use standard compound interest formulas at your chosen assumptions and do not guarantee future returns. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.',
   pdfMeta,
@@ -680,11 +682,11 @@ export function CalculatorFourSectionLayout({
         chartTitle,
         legendItems,
         chartImage,
-        table,
+        table: pdfTable ?? table,
         disclaimer,
       });
     },
-    [pdfMeta, chartTitle, legendItems, table, disclaimer],
+    [pdfMeta, chartTitle, legendItems, table, pdfTable, disclaimer],
   );
 
   return (

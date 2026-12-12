@@ -1,4 +1,6 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import type { AppLocale } from '@/i18n/routing';
+import { getWhatsAppHref, normalizeTopic } from '@/lib/compliance';
 import { getServiceVisual } from '@/lib/services-meta';
 import {
   HeroServiceSliderClient,
@@ -6,6 +8,7 @@ import {
 } from './HeroServiceSliderClient';
 
 export async function HeroServiceSlider() {
+  const locale = (await getLocale()) as AppLocale;
   const sliderT = await getTranslations('home.slider');
   const servicesT = await getTranslations('home.services');
 
@@ -30,6 +33,7 @@ export async function HeroServiceSlider() {
       points: card.points,
       image: visual.image,
       imageAlt: card.imageAlt,
+      whatsappHref: getWhatsAppHref(locale, normalizeTopic(card.slug)),
       categoryLabel:
         visual.category === 'wealth'
           ? sliderT('categories.wealth')

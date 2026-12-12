@@ -3,12 +3,12 @@
 import * as React from 'react';
 import Image from 'next/image';
 import {
-  ArrowRight,
   CaretLeft,
   CaretRight,
   CheckCircle,
   Pause,
   Play,
+  WhatsappLogo,
 } from '@phosphor-icons/react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -23,6 +23,7 @@ export interface HeroSlideItem {
   points: string[];
   image: string;
   imageAlt: string;
+  whatsappHref: string;
   categoryLabel: string;
 }
 
@@ -245,15 +246,14 @@ export function HeroServiceSliderClient({
           {/* Primary & Secondary CTAs */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button asChild variant="gold" size="lg">
-              <Link href={`/consultation?topic=${activeSlide.slug}`}>
-                <span>{labels.bookCta}</span>
-                <ArrowRight
-                  size={18}
-                  weight="bold"
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
+              <a
+                href={activeSlide.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsappLogo size={20} weight="regular" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
             </Button>
             <Button asChild variant="outlineLight" size="lg">
               <Link href={`/services#${activeSlide.anchor}`}>

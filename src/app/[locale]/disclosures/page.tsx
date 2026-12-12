@@ -63,7 +63,7 @@ export default async function DisclosuresPage({
             <dl className="mt-4 divide-y divide-[var(--color-border)] text-sm">
               <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
                 <dt className="font-medium text-[var(--color-muted-foreground)]">
-                  Entity / Adviser
+                  Entity / Distributor
                 </dt>
                 <dd className="font-semibold text-[var(--color-secondary)]">
                   {ADVISER_CONFIG.brandName} · {ADVISER_CONFIG.adviserName}

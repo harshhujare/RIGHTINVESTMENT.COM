@@ -5,7 +5,6 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  ReferenceLine,
   Tooltip,
   XAxis,
   YAxis,
@@ -97,7 +96,7 @@ function PlanYourRetirementCalculator() {
     slug: 'retirement',
     categoryLabel: 'Life Goal Calculators',
     title: 'Plan Your Retirement',
-    subtitle: 'Retirement kitty & post-retirement monthly drawdown',
+    subtitle: 'Retirement kitty & age-by-age wealth accumulation',
     inputs: [
       { label: 'Present Age', value: `${input.presentAge} Yrs` },
       {
@@ -371,12 +370,12 @@ function PlanYourRetirementCalculator() {
       }
       chartTitle="Retirement Corpus Lifecycle"
       legendItems={[
-        { label: 'Projected Corpus', color: '#0B2E8A' },
-        { label: `Retirement Age (${input.retirementAge})`, color: '#38982B', dashed: true },
+        { label: 'Total Invested', color: '#0B2E8A' },
+        { label: 'Projected Corpus', color: '#38982B' },
       ]}
       chartNode={
         <ChartContainer
-          ariaLabel={`Retirement corpus lifecycle projection from age ${input.presentAge} to ${input.lifeExpectancy}, peaking at ${formatINR(result.recommendedKitty)}`}
+          ariaLabel={`Retirement corpus accumulation from age ${input.presentAge} to ${input.retirementAge}, reaching ${formatINR(result.recommendedKitty)}`}
           fallbackText={formatCompactINR(result.recommendedKitty)}
         >
           <AreaChart
@@ -396,24 +395,29 @@ function PlanYourRetirementCalculator() {
               tickFormatter={(val) => formatCompactINR(Number(val))}
             />
             <Tooltip
-              formatter={(value) => [
+              formatter={(value, name) => [
                 formatINR(Number(value ?? 0)),
-                'Projected Corpus',
+                name === 'annualExpenseOrInvested'
+                  ? 'Total Invested'
+                  : 'Projected Corpus',
               ]}
               labelFormatter={(label) => `Age ${label}`}
             />
-            <ReferenceLine
-              x={input.retirementAge}
-              stroke="#38982B"
-              strokeDasharray="5 4"
+            <Area
+              type="monotone"
+              dataKey="annualExpenseOrInvested"
+              stroke="#0B2E8A"
               strokeWidth={2}
+              fill="#0B2E8A"
+              fillOpacity={0.08}
+              isAnimationActive={false}
             />
             <Area
               type="monotone"
               dataKey="corpusValue"
-              stroke="#0B2E8A"
+              stroke="#38982B"
               strokeWidth={2.5}
-              fill="#0B2E8A"
+              fill="#38982B"
               fillOpacity={0.14}
               isAnimationActive={false}
             />
@@ -423,7 +427,7 @@ function PlanYourRetirementCalculator() {
       table={{
         id: 'retirement-lifecycle-table',
         title: 'Age-by-Age Lifecycle Schedule',
-        headers: ['Age', 'Phase', 'Corpus Balance', 'Invested / Drawdown'],
+        headers: ['Age', 'Phase', 'Corpus Balance', 'Total Invested'],
         rows: result.lifecycleRows.map((row) => ({
           key: row.age,
           cells: [
@@ -749,6 +753,24 @@ function StandardLifeGoalCalculator({
           highlightCol: 2,
         })),
       }}
+      pdfTable={
+        slug === 'child-education'
+          ? {
+              id: `${slug}-yearly-table`,
+              title: 'Year-by-Year Goal Schedule',
+              headers: ['Year', 'Invested Capital', 'Projected Wealth'],
+              rows: result.yearlyRows.map((row) => ({
+                key: row.year,
+                cells: [
+                  `Yr ${row.year}`,
+                  formatINR(row.invested),
+                  formatINR(row.totalProjected),
+                ],
+                highlightCol: 2,
+              })),
+            }
+          : undefined
+      }
     />
   );
 }

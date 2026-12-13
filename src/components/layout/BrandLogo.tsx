@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { CoinLogo } from './CoinLogo';
 
 export function BrandLogo({
   brandName,
@@ -31,13 +31,10 @@ export function BrandLogo({
           sealDimensions,
         )}
       >
-        <Image
-          src="/logo.png"
-          alt="Right Investment circular emblem"
-          width={imgPixels}
-          height={imgPixels}
+        <CoinLogo
+          pixels={imgPixels}
           priority={priority}
-          className="h-full w-full object-contain"
+          alt="Right Investment circular emblem"
         />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5 leading-snug">
